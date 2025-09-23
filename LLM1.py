@@ -1,4 +1,5 @@
 # Import các thư viện cần thiết
+from sympy.physics.units import temperature
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # Load model và tokenizer (tokenizer là gì mình sẽ giải thích ở bài sau nhé)
@@ -9,10 +10,18 @@ model = AutoModelForCausalLM.from_pretrained("gpt2", pad_token_id=tokenizer.eos_
 model_inputs = tokenizer('My name is MyTwT', return_tensors='pt')
 
 # Dự đoán 40 token tiếp theo
-greedy_output = model.generate(**model_inputs, max_new_tokens=40)
+# greedy_output = model.generate(**model_inputs, max_new_tokens=40)
+# de bo qua chuoi tu tot
+# # In kết quả ra
+# print(tokenizer.decode(greedy_output[0], skip_special_tokens=True))
 
-# In kết quả ra
-print(tokenizer.decode(greedy_output[0], skip_special_tokens=True))
+# beam_out=model.generate(**model_inputs,max_new_tokens=40,num_beams=5,early_stopping=True)
+# print(tokenizer.decode(beam_out[0], skip_special_tokens=True))
+# Se bi chuoi lap
+
+sample_out=model.generate(**model_inputs, max_new_tokens=100,top_k=50,temperature= 0.5 ,do_sample=True)
+print(tokenizer.decode(sample_out[0], skip_special_tokens=True))
+
 
 ## Chay Tren Terminal voi python tencuafile
 
