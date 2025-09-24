@@ -19,7 +19,7 @@ model_inputs = tokenizer('My name is MyTwT', return_tensors='pt')
 # print(tokenizer.decode(beam_out[0], skip_special_tokens=True))
 # Se bi chuoi lap
 
-sample_out=model.generate(**model_inputs, max_new_tokens=100,top_k=50,temperature= 0.5 ,do_sample=True)
+sample_out=model.generate(**model_inputs, max_new_tokens=50,top_k=50,temperature= 0.5 ,do_sample=True)
 print(tokenizer.decode(sample_out[0], skip_special_tokens=True))
 
 
