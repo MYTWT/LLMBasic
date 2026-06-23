@@ -4,7 +4,7 @@ from openai import OpenAI
 #dung model va api_key cua Groq.com
 client = OpenAI(
     base_url="https://api.groq.com/openai/v1",
-    # Làm theo hướng dẫn trong bài, truy cập https://console.groq.com/keys để lấy API Key nha
+    #khong the de lo api_key
     api_key='gsk_xxxxxxxxxxxxxxxxxxxxxxxxxx',
 )
 chat_completions = client.chat.completions.create(
