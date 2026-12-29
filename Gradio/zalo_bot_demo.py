@@ -64,3 +64,5 @@ application.add_handler(echo_handler)
 
 print("Bot is running...")
 application.run_polling()
+
+# Da sua lai hai phan loi cua zalo bot  gioi han dau ra tin nhan va gioi han chat_history cua api
