@@ -9,7 +9,7 @@ model = AutoModelForCausalLM.from_pretrained("gpt2", pad_token_id=tokenizer.eos_
 # Tạo input cho model, chuẩn bị cho việc dự đoán
 model_inputs = tokenizer('My name is MYTWT', return_tensors='pt')
 # greedy_output
-# Dự đoán 40 token tiếp theo
+# Dự đoán 40 token tiếp theon
 # greedy_output = model.generate(**model_inputs, max_new_tokens=40)
 # # de bo qua chuoi tu tot
 # # In kết quả ra
