@@ -30,6 +30,8 @@ async def send_long_message(update, context, text): # zalo gioi han dau ra tin n
             chat_id=chat_id,
             text=chunk
         )
+
+# Hàm xử lý các tin nhắn có dạng text
 async def echo(update: Update, context : ContextTypes.DEFAULT_TYPE):
     global  chat_history
     messages = []
@@ -52,6 +54,33 @@ async def echo(update: Update, context : ContextTypes.DEFAULT_TYPE):
     chat_history = chat_history[-5:] # gioi han lich su chat tranh qua tai luong token cua api
     await send_long_message(update, context, bot_message)
 
+async def photo(update : Update, context: ContextTypes.DEFAULT_TYPE):
+    image_url = update.message.photo_url
+    caption = update.message.caption or "Hãy phân tích ảnh này"
+    chat_completion = client.chat.completions.create(
+        model = 'qwen/qwen3.8-27b',
+        messages = [
+            {
+                'role' :'user',
+                'content' : [
+                    {
+                        "type" : 'text',
+                        "text" : caption
+                    },
+                    {
+                        "type" : "image_url",
+                        "image_url" : {
+                            "url" : image_url
+                        }
+                    }
+                ]
+            }
+        ],
+        max_completion_tokens = 1000
+    )
+    bot_messages = chat_completion.choices[0].message.content
+    await send_long_message(update,context, bot_messages)
+
 #Khoi tao ung dung gan API cua bot
 application = ApplicationBuilder().token(BOT_TOKEN).build()
 
@@ -62,7 +91,11 @@ application.add_handler(start_handler)
 echo_handler =  MessageHandler(filters.TEXT & (~filters.COMMAND), echo)
 application.add_handler(echo_handler)
 
+image_handler = MessageHandler(filters.PHOTO, photo)
+application.add_handler(image_handler)
+
 print("Bot is running...")
 application.run_polling()
 
 # Da sua lai hai phan loi cua zalo bot  gioi han dau ra tin nhan va gioi han chat_history cua api
+#Them chuc nang tra loi tin nhan kem anh va caption
